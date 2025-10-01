@@ -1,0 +1,30 @@
+# Docker
+docker-compose.override.yml
+
+# Environment files (except examples)
+.env
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary folders
+tmp/
+temp/
+
+# Backup files
+*.bak
+*.backup
+
+# Local development overrides
+docker-compose.local.yml
