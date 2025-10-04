@@ -1,21 +1,29 @@
-FROM node:18-alpine
+FROM node:20-alpine AS builder
 
-WORKDIR /app
+WORKDIR /usr/src/app
 
-# Copy package files first for better caching
-COPY package*.json ./
-COPY tsconfig.json ./
+COPY package*.json tsconfig.json ./
 
-# Install dependencies
 RUN npm install
 
-# Copy source code
 COPY . .
 
-# Create dist directory and build
 RUN npm run build
 
-EXPOSE 3000
 
-# Use npm start instead of java jar
-CMD ["npm", "start"]
+# ---------- Production image ----------
+FROM node:20-alpine
+
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install --omit=dev
+
+# Copy only the compile build
+COPY --from=builder /usr/src/app/dist ./dist
+
+EXPOSE 8080
+
+CMD ["node", "dist/server.js"]
+
